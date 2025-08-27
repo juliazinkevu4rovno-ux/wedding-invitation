@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запрошення на весілля - Юлія і Микола</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #f5f1eb 0%, #e8ddd4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .invitation-container {
+            position: relative;
+            max-width: 500px;
+            width: 100%;
+            perspective: 1000px;
+        }
+        
+        .envelope {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .envelope:hover {
+            transform: scale(1.02);
+        }
+        
+        .envelope-back {
+            width: 100%;
+            height: 100%;
+            background: #d4c4b0;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .envelope-flap {
+            width: 100%;
+            height: 50%;
+            background: #c9b99e;
+            position: absolute;
+            top: 0;
+            transform-origin: bottom center;
+            transition: transform 1s ease-in-out;
+            border-radius: 8px 8px 0 0;
+            z-index: 3;
+        }
+        
+        .envelope-flap.open {
+            transform: rotateX(-180deg);
+        }
+        
+        .envelope-flap::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #8b7355;
+            border-radius: 50%;
+            border: 3px solid #a0906d;
+        }
+        
+        .envelope-flap::after {
+            content: '✧';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #a0906d;
+            font-size: 20px;
+        }
+        
+        .invitation-card {
+            width: 90%;
+            height: 85%;
+            background: #faf8f5;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -45%) translateZ(-20px);
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 1s ease-in-out;
+            opacity: 0.8;
+            z-index: 1;
+        }
+        
+        .invitation-card.revealed {
+            transform: translate(-50%, -50%) translateZ(0px) scale(1.1);
+            opacity: 1;
+            z-index: 4;
+        }
+        
+        .save-the-date {
+            text-align: center;
+            padding: 40px 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .date-numbers {
+            font-size: 48px;
+            font-weight: 300;
+            color: #2c2c2c;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        .couple-names {
+            font-size: 24px;
+            font-weight: 400;
+            color: #2c2c2c;
+            margin-top: 15px;
+            animation: fadeInUp 1s ease-out 0.7s both;
+        }
+        
+        .main-invitation {
+            background: #faf8f5;
+            border-radius: 8px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+        
+        .main-invitation.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .wedding-title {
+            font-size: 32px;
+            font-weight: 400;
+            color: #2c2c2c;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        .divider {
+            width: 80px;
+            height: 1px;
+            background: #8b7355;
+            margin: 20px auto;
+        }
+        
+        .dear-guests {
+            font-size: 28px;
+            font-weight: 400;
+            color: #2c2c2c;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        .invitation-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #2c2c2c;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+        
+        .wedding-date {
+            font-size: 42px;
+            font-weight: 500;
+            color: #2c2c2c;
+            margin: 35px 0;
+        }
+        
+        .venue-info {
+            margin-bottom: 40px;
+        }
+        
+        .venue-name {
+            font-size: 22px;
+            font-weight: 500;
+            color: #2c2c2c;
+            margin-bottom: 5px;
+        }
+        
+        .venue-address {
+            font-size: 16px;
+            color: #2c2c2c;
+            font-style: italic;
+        }
+        
+        .schedule {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            padding: 30px 0;
+            border-top: 1px solid #e5ddd4;
+            border-bottom: 1px solid #e5ddd4;
+        }
+        
+        .schedule-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .schedule-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #8b7355;
+        }
+        
+        .schedule-time {
+            font-size: 18px;
+            font-weight: 500;
+            color: #2c2c2c;
+            margin-bottom: 5px;
+        }
+        
+        .schedule-event {
+            font-size: 14px;
+            color: #2c2c2c;
+        }
+        
+        .dress-code {
+            margin-top: 35px;
+            text-align: center;
+        }
+        
+        .dress-code-title {
+            font-size: 16px;
+            color: #2c2c2c;
+            margin-bottom: 15px;
+        }
+        
+        .color-palette {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .color-circle {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.8);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .instructions {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #8b7355;
+            font-style: italic;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .decorative-element {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 20px;
+            color: #d4c4b0;
+            opacity: 0.6;
+        }
+        
+        @media (max-width: 768px) {
+            .invitation-container {
+                max-width: 90%;
+            }
+            
+            .main-invitation {
+                padding: 30px 25px;
+            }
+            
+            .date-numbers {
+                font-size: 36px;
+            }
+            
+            .wedding-date {
+                font-size: 32px;
+            }
+            
+            .schedule {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation-container">
+        <div class="instructions" id="instructions">
+            Натисніть на конверт, щоб відкрити запрошення
+        </div>
+        
+        <div class="envelope" onclick="openEnvelope()">
+            <div class="envelope-back"></div>
+            <div class="envelope-flap" id="flap"></div>
+            <div class="invitation-card" id="saveDate">
+                <div class="save-the-date">
+                    <div class="date-numbers">
+                        12<br>•<br>10<br>•<br>25
+                    </div>
+                    <div class="couple-names">Юлія & Микола</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-invitation" id="mainInvitation">
+            <div class="decorative-element">❋</div>
+            
+            <h1 class="wedding-title">Wedding day</h1>
+            <div class="divider"></div>
+            
+            <h2 class="dear-guests">Дорогі та близькі!</h2>
+            
+            <p class="invitation-text">
+                Є ПОДІЇ, ЯКІ ЗАЛИШАЮТЬСЯ В ПАМ'ЯТІ НА ВСЕ ЖИТТЯ. І Є ЛЮДИ, З ЯКИМИ ХОЧЕТЬСЯ ЇХ РОЗДІЛИТИ. МИ З РАДІСТЮ ЗАПРОШУЄМО ВАС СТАТИ ЧАСТИНКОЮ НАШОЇ ОСОБЛИВОЇ ПОДІЇ.
+            </p>
+            
+            <div class="wedding-date">12.10.2025</div>
+            
+            <div class="venue-info">
+                <div class="venue-name">ЗАМІСЬКИЙ КОМПЛЕКС "СОФІЯ"</div>
+                <div class="venue-address">місто Рівне, вулиця Дубенська, 4а</div>
+                <div class="venue-address">(Велика Омеляна)</div>
+            </div>
+            
+            <div class="schedule">
+                <div class="schedule-item">
+                    <div class="schedule-icon">⛪</div>
+                    <div class="schedule-time">12:00</div>
+                    <div class="schedule-event">Таїнство<br>вінчання</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-icon">💍</div>
+                    <div class="schedule-time">13:30</div>
+                    <div class="schedule-event">Церемонія<br>розпису</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-icon">🍽️</div>
+                    <div class="schedule-time">14:30</div>
+                    <div class="schedule-event">Святковий<br>бенкет</div>
+                </div>
+            </div>
+            
+            <div class="dress-code">
+                <div class="dress-code-title">БУДЕМО РАДІ, ЯКЩО ВИ ПІДТРИМАЄТЕ КОЛОРОВУ ГАМУ НАШОГО ВЕСІЛЛЯ</div>
+                <div class="color-palette">
+                    <div class="color-circle" style="background-color: #2c2c2c;"></div>
+                    <div class="color-circle" style="background-color: #8b6f47;"></div>
+                    <div class="color-circle" style="background-color: #7a6b5a;"></div>
+                    <div class="color-circle" style="background-color: #a39080;"></div>
+                    <div class="color-circle" style="background-color: #c4b5a0;"></div>
+                    <div class="color-circle" style="background-color: #8b9471;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isOpened = false;
+        
+        function openEnvelope() {
+            if (isOpened) return;
+            
+            isOpened = true;
+            
+            const flap = document.getElementById('flap');
+            const saveDate = document.getElementById('saveDate');
+            const mainInvitation = document.getElementById('mainInvitation');
+            const instructions = document.getElementById('instructions');
+            
+            // Приховуємо інструкції
+            instructions.style.opacity = '0';
+            instructions.style.transform = 'translateY(-20px)';
+            
+            // Відкриваємо конверт
+            flap.classList.add('open');
+            
+            // Показуємо листівку save the date
+            setTimeout(() => {
+                saveDate.classList.add('revealed');
+            }, 500);
+            
+            // Показуємо основне запрошення
+            setTimeout(() => {
+                mainInvitation.classList.add('show');
+            }, 1500);
+        }
+        
+        // Додаємо декоративні елементи
+        function addFloatingElements() {
+            const symbols = ['❋', '✧', '❈', '✱'];
+            
+            for (let i = 0; i < 6; i++) {
+                const element = document.createElement('div');
+                element.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                element.style.position = 'fixed';
+                element.style.color = 'rgba(212, 196, 176, 0.3)';
+                element.style.fontSize = Math.random() * 10 + 15 + 'px';
+                element.style.left = Math.random() * 100 + '%';
+                element.style.top = Math.random() * 100 + '%';
+                element.style.pointerEvents = 'none';
+                element.style.animation = `float ${Math.random() * 3 + 4}s ease-in-out infinite`;
+                element.style.animationDelay = Math.random() * 2 + 's';
+                
+                document.body.appendChild(element);
+            }
+        }
+        
+        // Додаємо CSS для анімації
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(-10px) rotate(5deg); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Ініціалізуємо декоративні елементи
+        addFloatingElements();
+    </script>
+</body>
+</html>
